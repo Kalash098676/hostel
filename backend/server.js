@@ -48,11 +48,21 @@ const allowedOrigins = [
   "http://localhost:3000",
 ].filter(Boolean);
 
+// Entries may use "*" as a wildcard within one hostname label, e.g.
+// https://hostel-*-kalash-tyagi-s-projects.vercel.app to cover every Vercel preview deployment.
+const originMatchers = allowedOrigins.map((o) =>
+  o.includes("*")
+    ? new RegExp("^" + o.replace(/[.+?^${}()|[\]\\/]/g, "\\$&").replace(/\*/g, "[a-z0-9-]*") + "$", "i")
+    : o.replace(/\/+$/, "")
+);
+const isAllowedOrigin = (origin) =>
+  originMatchers.some((m) => (typeof m === "string" ? m === origin : m.test(origin)));
+
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow same-origin / server-to-server requests (no Origin header) and known frontends.
-      callback(null, !origin || allowedOrigins.includes(origin));
+      callback(null, !origin || isAllowedOrigin(origin));
     },
     credentials: true,
   })
