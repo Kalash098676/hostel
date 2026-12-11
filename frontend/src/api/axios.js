@@ -3,17 +3,12 @@ import axios from 'axios';
 // VITE_API_URL overrides; otherwise production builds use the deployed Render backend.
 const rawBaseURL = (
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? "https://uninext-backend.onrender.com" : "http://localhost:8080")
+  (import.meta.env.PROD ? "https://hostel-oabp.onrender.com" : "http://localhost:8080")
 ).replace(/\/+$/, "");
 
 const api = axios.create({
-<<<<<<< HEAD
   baseURL: rawBaseURL,
   withCredentials: true,
-=======
-  baseURL: import.meta.env.VITE_API_URL,
-    withCredentials: true,
->>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
   headers: {
     "Content-Type": "application/json",
   },
