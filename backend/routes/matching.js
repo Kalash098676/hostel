@@ -54,10 +54,15 @@ router.post("/run", auth, requireStaff, async (req, res) => {
     // Step 2 — get eligible students
     // Must have: profileComplete, preferences, NOT already matched
     const profiles = await StudentProfile.find({ profileComplete: true });
+<<<<<<< HEAD
     // A group needs a hostel, so skip profiles that were verified without one
     // (otherwise saving that group fails and aborts the run halfway).
     const eligibleProfiles = profiles.filter(
       (p) => p.hostelType && !alreadyMatchedIds.has(p.userId.toString())
+=======
+    const eligibleProfiles = profiles.filter(
+      (p) => !alreadyMatchedIds.has(p.userId.toString())
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
     );
 
     if (eligibleProfiles.length === 0) {

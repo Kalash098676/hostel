@@ -213,7 +213,10 @@ router.post("/register-student", async (req, res) => {
   if (room !== NOT_ASSIGNED) {
     const r = await Room.findOne({ roomNumber: room }).lean();
     if (!r) return res.status(404).json({ message: `Room ${room} does not exist` });
+<<<<<<< HEAD
     if (r.status === "MAINTENANCE") return res.status(400).json({ message: `Room ${room} is under maintenance` });
+=======
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
     if (r.occupiedBeds >= r.capacity) return res.status(400).json({ message: `Room ${room} is full` });
     if (r.hostelType !== (hostelType || "BOYS_HOSTEL")) {
       return res.status(400).json({ message: `Room ${room} is in a different hostel than this student` });
@@ -285,7 +288,10 @@ router.put("/student/:id", validateId(), async (req, res) => {
     if (newRoom !== NOT_ASSIGNED && newRoom !== oldRoom) {
       const r = await Room.findOne({ roomNumber: newRoom }).lean();
       if (!r) return res.status(404).json({ message: `Room ${newRoom} does not exist` });
+<<<<<<< HEAD
       if (r.status === "MAINTENANCE") return res.status(400).json({ message: `Room ${newRoom} is under maintenance` });
+=======
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
       if (r.occupiedBeds >= r.capacity) return res.status(400).json({ message: `Room ${newRoom} is full` });
       if (profile.hostelType && r.hostelType !== profile.hostelType) {
         return res.status(400).json({ message: `Room ${newRoom} is in a different hostel than this student` });
@@ -294,6 +300,7 @@ router.put("/student/:id", validateId(), async (req, res) => {
     profile.roomId = newRoom;
   }
 
+<<<<<<< HEAD
   // Changing the hostel while keeping the same room must not leave the student in the other hostel's room.
   if (hostelType !== undefined && profile.roomId && profile.roomId !== NOT_ASSIGNED && profile.roomId === oldRoom) {
     const current = await Room.findOne({ roomNumber: profile.roomId }).select("hostelType").lean();
@@ -302,6 +309,8 @@ router.put("/student/:id", validateId(), async (req, res) => {
     }
   }
 
+=======
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
   await Promise.all([user.validate(), profile.validate()]);
   await user.save();
   await profile.save();
@@ -400,6 +409,7 @@ router.post("/rooms", async (req, res) => {
 
   const existing = await Room.findOne({ roomNumber: number });
   if (existing) {
+<<<<<<< HEAD
     // Only change what the request actually sent; don't reset other fields to defaults.
     const updates = {};
     if (block !== undefined) updates.block = fields.block;
@@ -415,6 +425,13 @@ router.post("/rooms", async (req, res) => {
       return res.status(400).json({ message: `Room ${number} has ${occupants} occupant(s); move them out before changing its hostel` });
     }
     Object.assign(existing, updates);
+=======
+    const occupants = await StudentProfile.countDocuments({ roomId: number });
+    if (fields.capacity < occupants) {
+      return res.status(400).json({ message: `Room ${number} has ${occupants} occupants; capacity can't be lower than that` });
+    }
+    Object.assign(existing, fields);
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
     await existing.save();
     await syncRoom(number);
     return res.json({ message: `Room ${number} updated successfully!`, room: existing });
@@ -449,12 +466,16 @@ router.put("/rooms/:id", validateId(), async (req, res) => {
     }
     room.capacity = Number(capacity);
   }
+<<<<<<< HEAD
   if (hostelType !== undefined && hostelType !== room.hostelType) {
     if (occupants > 0) {
       return res.status(400).json({ message: `This room has ${occupants} occupant(s); move them out before changing its hostel` });
     }
     room.hostelType = hostelType;
   }
+=======
+  if (hostelType !== undefined) room.hostelType = hostelType;
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
   if (status !== undefined) room.status = status;
 
   await room.save();
