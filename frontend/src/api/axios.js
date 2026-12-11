@@ -7,8 +7,13 @@ const rawBaseURL = (
 ).replace(/\/+$/, "");
 
 const api = axios.create({
+<<<<<<< HEAD
   baseURL: rawBaseURL,
   withCredentials: true,
+=======
+  baseURL: import.meta.env.VITE_API_URL,
+    withCredentials: true,
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
   headers: {
     "Content-Type": "application/json",
   },

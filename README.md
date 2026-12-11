@@ -6,7 +6,11 @@
   <p>
     <a href="https://github.com/Kalash098676/UniNext-hostellers-"><strong>Explore GitHub Repository »</strong></a>
     <br />
+<<<<<<< HEAD
     <a href="https://uninext-backend.onrender.com/api/health">Live API Health Check</a>
+=======
+    <a href="https://uninest-backend-9qg8.onrender.com/api/health">Live API Health Check</a>
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
     ·
     <a href="#-installation-and-local-setup">Local Setup</a>
     ·
@@ -517,8 +521,13 @@ node scratch/test-all-flows.js
 ## 🚀 Deployment Guide
 
 ### Live Deployments
+<<<<<<< HEAD
 - **Backend API**: [https://uninext-backend.onrender.com](https://uninext-backend.onrender.com)
 - **API Health Endpoint**: [https://uninext-backend.onrender.com/api/health](https://uninext-backend.onrender.com/api/health)
+=======
+- **Backend API**: [https://uninest-backend-9qg8.onrender.com](https://uninest-backend-9qg8.onrender.com)
+- **API Health Endpoint**: [https://uninest-backend-9qg8.onrender.com/api/health](https://uninest-backend-9qg8.onrender.com/api/health)
+>>>>>>> 3bccf7b2f5ed7491e5e0af6e7e2f7067c5520880
 
 ---
 
