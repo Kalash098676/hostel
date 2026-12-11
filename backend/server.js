@@ -114,7 +114,42 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 8080;
 
+// Creates (or resets) the warden/admin account from ADMIN_EMAIL + ADMIN_PASSWORD
+// environment variables. Set both on Render, deploy once, log in, then delete them.
+async function ensureAdmin() {
+  const email = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD || "";
+  if (!email || !password) return;
+  if (password.length < 6) {
+    console.error("ADMIN_PASSWORD must be at least 6 characters; admin not created.");
+    return;
+  }
+  try {
+    const bcrypt = require("bcryptjs");
+    const User = require("./models/User");
+    const WardenProfile = require("./models/WardenProfile");
+    const hashed = await bcrypt.hash(password, 10);
+
+    let admin = await User.findOne({ email });
+    if (admin) {
+      admin.password = hashed;
+      admin.role = "ROLE_WARDEN";
+      await admin.save();
+      console.log(`Admin account updated: ${email}`);
+    } else {
+      admin = await User.create({ name: "System Administrator", email, password: hashed, role: "ROLE_WARDEN" });
+      console.log(`Admin account created: ${email}`);
+    }
+    if (!(await WardenProfile.exists({ userId: admin._id }))) {
+      await WardenProfile.create({ userId: admin._id, hostelType: "BOYS_HOSTEL" });
+    }
+  } catch (err) {
+    console.error("Could not create admin account:", err.message);
+  }
+}
+
 // Only accept requests once the database is reachable.
-connectDB().then(() => {
+connectDB().then(async () => {
+  await ensureAdmin();
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 });
