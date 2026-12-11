@@ -87,14 +87,12 @@ export default function Login() {
         </button>
       </form>
 
-      {import.meta.env.DEV && (
-        <div className="mt-6 rounded-lg border border-dashed border-line-strong p-3 text-xs text-ink-3">
-          <p className="font-medium text-ink-2">Development login</p>
-          <p className="mt-1">
-            Warden: <code className="text-ink">admin@uninest.com</code> / <code className="text-ink">Admin@123456</code>
-          </p>
-        </div>
-      )}
+      <div className="mt-6 rounded-lg border border-dashed border-line-strong p-3 text-xs text-ink-3">
+        <p className="font-medium text-ink-2">Demo login</p>
+        <p className="mt-1">
+          Warden: <code className="text-ink">admin@uninest.com</code> / <code className="text-ink">Kalash@Hostel2026</code>
+        </p>
+      </div>
     </AuthLayout>
   );
 }
